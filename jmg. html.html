@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>لجوجتي ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap');
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:'Cairo',sans-serif;
+    min-height:100vh;
+    background:#f7f3f1;
+    color:#292323;
+    overflow-x:hidden;
+}
+
+/* =====================
+   PASSWORD
+===================== */
+
+#login{
+    position:fixed;
+    inset:0;
+    z-index:1000;
+    background:#f7f3f1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    transition:.7s ease;
+}
+
+.login-box{
+    width:100%;
+    max-width:380px;
+    text-align:center;
+}
+
+.small-heart{
+    font-size:45px;
+    margin-bottom:18px;
+}
+
+.login-box h1{
+    font-size:28px;
+    font-weight:700;
+    margin-bottom:8px;
+}
+
+.login-box p{
+    color:#817878;
+    font-size:14px;
+    margin-bottom:25px;
+}
+
+.input{
+    width:100%;
+    height:55px;
+    border:1px solid #ded7d5;
+    background:white;
+    border-radius:14px;
+    outline:none;
+    text-align:center;
+    font-size:18px;
+    letter-spacing:5px;
+    font-family:inherit;
+}
+
+.input:focus{
+    border-color:#c58b98;
+    box-shadow:0 0 0 3px rgba(197,139,152,.1);
+}
+
+.enter{
+    width:100%;
+    height:55px;
+    margin-top:12px;
+    border:none;
+    border-radius:14px;
+    background:#2e2728;
+    color:white;
+    font-family:inherit;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.enter:active{
+    transform:scale(.98);
+}
+
+.error{
+    height:25px;
+    color:#b54d62;
+    font-size:13px;
+    margin-top:8px;
+}
+
+
+/* =====================
+   MAIN
+===================== */
+
+#main{
+    display:none;
+    min-height:100vh;
+    padding:35px 18px;
+}
+
+.container{
+    width:100%;
+    max-width:600px;
+    margin:auto;
+}
+
+/* top */
+
+.top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:45px;
+}
+
+.date{
+    font-size:13px;
+    color:#918787;
+}
+
+.top-heart{
+    width:38px;
+    height:38px;
+    background:white;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    box-shadow:0 5px 20px rgba(0,0,0,.06);
+}
+
+
+/* title */
+
+.title{
+    margin-bottom:30px;
+}
+
+.title small{
+    color:#a06b76;
+    font-size:13px;
+}
+
+.title h2{
+    font-size:38px;
+    line-height:1.4;
+    margin-top:5px;
+}
+
+.title h2 span{
+    color:#a85d6d;
+}
+
+
+/* message */
+
+.card{
+    background:white;
+    border-radius:24px;
+    padding:30px 24px;
+    box-shadow:
+        0 15px 45px rgba(53,40,40,.07);
+    border:1px solid #eee8e6;
+}
+
+.card p{
+    font-size:16px;
+    line-height:2.15;
+    color:#494141;
+    margin-bottom:20px;
+}
+
+.card p:last-child{
+    margin-bottom:0;
+}
+
+.important{
+    color:#292323 !important;
+    font-weight:600;
+}
+
+
+/* separator */
+
+.separator{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin:28px 0;
+}
+
+.separator div{
+    height:1px;
+    background:#e3dcdc;
+    flex:1;
+}
+
+.separator span{
+    font-size:14px;
+}
+
+
+/* ending */
+
+.end{
+    text-align:center;
+    padding:35px 10px 20px;
+}
+
+.end-heart{
+    font-size:34px;
+    margin-bottom:12px;
+}
+
+.end h3{
+    font-size:22px;
+    margin-bottom:8px;
+}
+
+.end p{
+    color:#8a8080;
+    font-size:14px;
+    line-height:1.9;
+}
+
+
+/* secret button */
+
+.secret-btn{
+    display:block;
+    margin:25px auto 0;
+    padding:13px 25px;
+    border:1px solid #ddd3d1;
+    background:transparent;
+    border-radius:30px;
+    color:#625858;
+    font-family:inherit;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.secret-btn:hover{
+    background:#fff;
+}
+
+
+/* =====================
+   POPUP
+===================== */
+
+#popup{
+    position:fixed;
+    inset:0;
+    z-index:500;
+    background:rgba(30,25,25,.45);
+    backdrop-filter:blur(5px);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.popup-box{
+    background:#fff;
+    width:100%;
+    max-width:400px;
+    border-radius:24px;
+    padding:32px 25px;
+    text-align:center;
+    box-shadow:0 25px 70px rgba(0,0,0,.2);
+    animation:popup .3s ease;
+}
+
+@keyframes popup{
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.popup-heart{
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+.popup-box h3{
+    font-size:24px;
+    margin-bottom:12px;
+}
+
+.popup-box p{
+    color:#625959;
+    font-size:15px;
+    line-height:2;
+}
+
+.close{
+    margin-top:22px;
+    border:none;
+    background:#2e2728;
+    color:white;
+    padding:12px 28px;
+    border-radius:12px;
+    font-family:inherit;
+    cursor:pointer;
+}
+
+
+/* =====================
+   FLOATING HEARTS
+===================== */
+
+.heart{
+    position:fixed;
+    pointer-events:none;
+    bottom:-30px;
+    font-size:14px;
+    opacity:0;
+    animation:up 6s linear forwards;
+}
+
+@keyframes up{
+    0%{
+        transform:translateY(0);
+        opacity:0;
+    }
+
+    15%{
+        opacity:.45;
+    }
+
+    80%{
+        opacity:.25;
+    }
+
+    100%{
+        transform:translateY(-105vh);
+        opacity:0;
+    }
+}
+
+
+/* =====================
+   MOBILE
+===================== */
+
+@media(max-width:500px){
+
+    #main{
+        padding-top:25px;
+    }
+
+    .top{
+        margin-bottom:35px;
+    }
+
+    .title h2{
+        font-size:32px;
+    }
+
+    .card{
+        padding:25px 20px;
+        border-radius:20px;
+    }
+
+    .card p{
+        font-size:15px;
+        line-height:2.1;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+
+<!-- =====================
+     LOGIN
+===================== -->
+
+<section id="login">
+
+    <div class="login-box">
+
+        <div class="small-heart">❤️</div>
+
+        <h1>في حاجة صغيرة ليكي</h1>
+
+        <p>
+            بس مش هتفتح غير بكلمة السر 👀
+        </p>
+
+        <input
+            id="password"
+            class="input"
+            type="password"
+            placeholder="كلمة السر"
+        >
+
+        <button class="enter" onclick="checkPassword()">
+            افتحي الرسالة
+        </button>
+
+        <div class="error" id="error"></div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================
+     MAIN
+===================== -->
+
+<main id="main">
+
+<div class="container">
+
+
+    <div class="top">
+
+        <div class="date">
+            رسالة صغيرة ❤️
+        </div>
+
+        <div class="top-heart">
+            🤍
+        </div>
+
+    </div>
+
+
+    <div class="title">
+
+        <small>إلى جوجتي</small>
+
+        <h2>
+            خليكي <span>معايا</span> ❤️
+        </h2>
+
+    </div>
+
+
+    <div class="card">
+
+        <p>
+            جوجتي، حبيت أعملك حاجة بسيطة كده
+            مخصوص ليكي، وأقولك كام كلمة من غير
+            كلام كتير ولا تعقيد.
+        </p>
+
+
+        <p class="important">
+            خليكي معايا، ويارب تفضلي بخير
+            ومبسوطة دايمًا.
+        </p>
+
+
+        <p>
+            ومهما حصل، متخليش أي حد يزعلك
+            أو يخليكي تزعلي على نفسك.
+        </p>
+
+
+        <p>
+            مفيش حد يستاهل إنك تفضلي زعلانة
+            عشانه، ولا يستاهل إنك تضيقي نفسك
+            بسببه.
+        </p>
+
+
+        <div class="separator">
+            <div></div>
+            <span>❤️</span>
+            <div></div>
+        </div>
+
+
+        <p>
+            أنا كل اللي عايزه إنك تكوني كويسة،
+            وتفضلي تضحكي وتبقي مبسوطة،
+            وحتى لو يومك وحش، يارب اليوم اللي
+            بعده يبقى أحسن.
+        </p>
+
+
+        <p>
+            وخليكي عارفة إن وجودك عندي
+            مش حاجة عادية، وإنتِ ليكي مكان
+            خاص جدًا عندي.
+        </p>
+
+
+        <p class="important">
+            فـ متزعليش نفسك يا جوجتي،
+            وخليكي دايمًا بخير ❤️
+        </p>
+
+    </div>
+
+
+    <div class="end">
+
+        <div class="end-heart">
+            🫶🏻
+        </div>
+
+        <h3>
+            خليكي معايا
+        </h3>
+
+        <p>
+            ويارب اللي جاي يكون أحلى
+            ونفضل دايمًا مبسوطين.
+        </p>
+
+        <button
+            class="secret-btn"
+            onclick="openSecret()"
+        >
+            في حاجة تانية صغيرة...
+        </button>
+
+    </div>
+
+
+</div>
+
+</main>
+
+
+<!-- =====================
+     POPUP
+===================== -->
+
+<div id="popup">
+
+    <div class="popup-box">
+
+        <div class="popup-heart">
+            💗
+        </div>
+
+        <h3>
+            جوجتي
+        </h3>
+
+        <p>
+            أهم حاجة عندي إنك تفضلي بخير،
+            ومهما الدنيا حصل فيها،
+            متنسيش إنك تستاهلي تكوني مبسوطة
+            ومش مستاهلة أي زعل. ❤️
+        </p>
+
+        <button
+            class="close"
+            onclick="closeSecret()"
+        >
+            خلاص ❤️
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =====================
+   PASSWORD
+===================== */
+
+const correctPassword = "20101113";
+
+function checkPassword(){
+
+    const input =
+        document.getElementById("password").value;
+
+    const error =
+        document.getElementById("error");
+
+    if(input === correctPassword){
+
+        error.innerText = "";
+
+        const login =
+            document.getElementById("login");
+
+        login.style.opacity = "0";
+        login.style.transform = "scale(1.03)";
+
+        setTimeout(function(){
+
+            login.style.display = "none";
+
+            document.getElementById("main")
+                .style.display = "block";
+
+            startHearts();
+
+        },700);
+
+    }else{
+
+        error.innerText =
+            "الباسورد غلط 😅";
+
+    }
+
+}
+
+
+/* =====================
+   ENTER KEY
+===================== */
+
+document
+.getElementById("password")
+.addEventListener("keydown",function(e){
+
+    if(e.key === "Enter"){
+        checkPassword();
+    }
+
+});
+
+
+/* =====================
+   SECRET
+===================== */
+
+function openSecret(){
+
+    document.getElementById("popup")
+        .style.display = "flex";
+
+}
+
+function closeSecret(){
+
+    document.getElementById("popup")
+        .style.display = "none";
+
+}
+
+
+/* =====================
+   HEARTS
+===================== */
+
+function startHearts(){
+
+    setInterval(function(){
+
+        const heart =
+            document.createElement("div");
+
+        heart.className = "heart";
+
+        const hearts = [
+            "❤️",
+            "🤍",
+            "💗"
+        ];
+
+        heart.innerText =
+            hearts[
+                Math.floor(Math.random()*hearts.length)
+            ];
+
+        heart.style.left =
+            Math.random()*100 + "vw";
+
+        heart.style.fontSize =
+            (10 + Math.random()*12) + "px";
+
+        heart.style.animationDuration =
+            (5 + Math.random()*3) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(function(){
+
+            heart.remove();
+
+        },8000);
+
+    },900);
+
+}
+
+</script>
+
+</body>
+</html>
